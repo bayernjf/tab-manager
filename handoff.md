@@ -1,22 +1,23 @@
 # Tab Garden 项目交接文档
 
-> 最后更新时间：2026-09-09
-> 当前分支：`feature/20260719`（两轮迭代均已合并：PR #26 → `dev`、PR #27 → `main`（tag `v0.1.11`，2026-07-30）；PR #28 → `dev`、PR #29 → `main`（tag `v0.1.12`，2026-08-15）。此后远端分支又领先 `main` 17 个提交；本地分支在远端之上还有本轮未 push 的提交（sync 超时修复、单测/e2e 补测、board 弹窗重构等））
-> 最新版本：`v0.1.12`（main 当前合并 PR #29，merge commit `95dd0eb`）
-> 验证状态：typecheck ✅ / 204 unit tests ✅ / 17 E2E tests ✅ (0 skipped) / diff-check ✅ / 构建通过 ✅
+> 最后更新时间：2026-12-01
+> 当前分支：`dev`，与远端同步（`origin/dev..HEAD` = 0、`origin/main..HEAD` = 0）；原 `feature/20260719` 已于 2026-08 合入并删除
+> 最新版本：`v0.1.17`（2026-11-28，`main` 合并 PR #37，merge commit `84bf5fb`）；`v0.1.15` 09-30、`v0.1.16` 11-10
+> 验证状态：typecheck ✅ / 204 unit tests ✅ / 17 E2E tests ✅ (0 skipped) / diff-check ✅ / 构建通过 ✅（2026-09-09 快照，2026-12-01 复核未重跑测试）
+> 2026-08-15 之后的 `v0.1.13`–`v0.1.17` 迭代细节未在本文档逐项记录，以 `git log` 为准
 
 ---
 
 ## 待办登记（标准）
 
 > 本段是本产品唯一活跃待办入口；详细背景见下方原有章节。
-> 最近同步：2026-09-09
+> 最近同步：2026-12-01
 
 <!-- tier:todos v1 -->
 | id | title | status | priority | owner | next | evidence | updated |
 |---|---|---|---|---|---|---|---|
-| TM-01 | 最近关闭标签自动捕获链路 | open | p2 | self | 评估 `chrome.sessions` 自动捕获可行路径；否则移除死代码 | `handoff.md` §2 第 4 项 | 2026-09-09 |
-| TM-02 | 本轮未 push 提交 | open | p1 | owner | sync 超时修复、单测/e2e 补测、board 弹窗重构等提交并 push | `handoff.md` 头部 | 2026-09-09 |
+| TM-01 | 最近关闭标签自动捕获链路 | done | p2 | self | 已实现（2026-12-01 复核）：`src/board-recently-closed.ts` 用 `chrome.sessions.getRecentlyClosed` / `restore`，`background-router.ts` 用 `chrome.sessions.restore`；实现提交 `be424ea`，后续重构 `d5cd1e6` | `grep -rn "chrome.sessions" src/` | 2026-12-01 |
+| TM-02 | 本轮未 push 提交 | done | p1 | owner | 已闭环（2026-12-01 复核）：`origin/dev..HEAD` = 0、`origin/main..HEAD` = 0，无待推送提交 | `git rev-list --count` 实测 | 2026-12-01 |
 <!-- /tier:todos -->
 
 ## 1. 项目概述
