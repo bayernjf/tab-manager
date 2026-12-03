@@ -365,3 +365,9 @@ Release workflow 需要仓库 Actions Secrets：
 - 不修改或删除与当前任务无关的用户改动和未跟踪文件。
 - `dist/` 和 `node_modules/` 由工具生成，不直接编辑。
 - 不执行破坏性 Git 命令，除非用户明确要求。
+
+## 全局文档与 Git 规范
+
+- Git 分支、提交、PR：遵循 [`bayjf/docs/GIT-CONVENTION.md`](../bayjf/docs/GIT-CONVENTION.md)。
+- 文档目录、命名、handoff 与归档：遵循 [`bayjf/docs/DOC-CONVENTION.md`](../bayjf/docs/DOC-CONVENTION.md)。
+- 本仓文档入口：[`docs/README.md`](docs/README.md)。

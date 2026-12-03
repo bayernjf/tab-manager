@@ -1,4 +1,4 @@
-# Tab Garden 项目交接文档
+# Handoff — tab-manager
 
 > 最后更新时间：2026-12-01
 > 当前分支：`dev`，与远端同步（`origin/dev..HEAD` = 0、`origin/main..HEAD` = 0）；原 `feature/20260719` 已于 2026-08 合入并删除
@@ -19,6 +19,21 @@
 | TM-01 | 最近关闭标签自动捕获链路 | done | p2 | self | 已实现（2026-12-01 复核）：`src/board-recently-closed.ts` 用 `chrome.sessions.getRecentlyClosed` / `restore`，`background-router.ts` 用 `chrome.sessions.restore`；实现提交 `be424ea`，后续重构 `d5cd1e6` | `grep -rn "chrome.sessions" src/` | 2026-12-01 |
 | TM-02 | 本轮未 push 提交 | done | p1 | owner | 已闭环（2026-12-01 复核）：`origin/dev..HEAD` = 0、`origin/main..HEAD` = 0，无待推送提交 | `git rev-list --count` 实测 | 2026-12-01 |
 <!-- /tier:todos -->
+
+## 当前状态
+
+`v0.1.17`，`dev` 与远端同步；当前无活跃待办，验证快照见下方。
+
+
+## 文档地图
+
+- 文档入口：`docs/README.md`。
+- 待办入口：本文件 `## 待办登记（标准）`。
+
+## 归档惯例
+
+- 最近 5 条变更保留在本文件；更早记录滚入 `docs/handoff-archive-YYYY-MM-DD.md`。
+- 归档文件冻结只读，不再追加新决策。
 
 ## 1. 项目概述
 
