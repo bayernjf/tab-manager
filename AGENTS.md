@@ -43,7 +43,6 @@ tab-manager/
 ├── docs/superpowers/          # 功能计划与设计文档
 ├── .env.example
 ├── handoff.md                 # 项目交接文档
-├── PULL_REQUEST_WORKFLOW.md   # PR、Actions、发布和分支回同步流程
 ├── package.json
 └── tsconfig.json
 ```
@@ -221,7 +220,7 @@ git diff --check
 
 ## Git 工作流
 
-Git 分支、提交、PR 与合并规则统一遵循 `../bayjf/docs/GIT-CONVENTION.md`（远程兜底 [GitHub](https://github.com/bayernjf/bayjf/blob/dev/docs/GIT-CONVENTION.md)）；本仓操作细节见 [PULL_REQUEST_WORKFLOW.md](PULL_REQUEST_WORKFLOW.md)（冲突时以 GIT-CONVENTION 为准）。
+Git 分支、提交、PR 与合并规则统一遵循 `../bayjf/docs/GIT-CONVENTION.md`（远程兜底 [GitHub](https://github.com/bayernjf/bayjf/blob/dev/docs/GIT-CONVENTION.md)）；交付与发布流程见该文档 §9。本仓特有的 Preview Release 与正式版发布细节见下方 CI/CD。
 
 ## CI/CD
 

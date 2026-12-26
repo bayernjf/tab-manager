@@ -352,7 +352,7 @@ SUPABASE_ANON_KEY=your-anon-or-publishable-key
 - **当前未同步的工作**：远端 `feature/20260719` 领先 `main` 17 个提交（尚未开 PR）；本地分支在其之上还有本轮未 push 的提交（sync 超时修复、单测/e2e 补测、board 弹窗重构等）。
 - 本地 `main` 分支停留在 PR #14（`47831f2`），落后远端 `origin/main`，需要 `git fetch` 后更新，不能据此判断合并状态。
 - 后续新功能应基于最新 `dev` 创建 `feature/*` 分支。
-- 按 `PULL_REQUEST_WORKFLOW.md`：
+- 按 `../bayjf/docs/GIT-CONVENTION.md` §9：
   - push 前先 `git pull --rebase` 检查冲突；
   - 合入 `dev` 推荐走 PR + Actions 自动校验；
   - `main` 只接受稳定 PR，禁止直接推送。
