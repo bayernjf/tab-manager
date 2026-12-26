@@ -43,7 +43,6 @@ tab-manager/
 ├── docs/superpowers/          # 功能计划与设计文档
 ├── .env.example
 ├── handoff.md                 # 项目交接文档
-├── PULL_REQUEST_WORKFLOW.md   # PR、Actions、发布和分支回同步流程
 ├── package.json
 └── tsconfig.json
 ```
@@ -217,108 +216,11 @@ git diff --check
 
 ## Commit Message 规范
 
-提交规则以 `.trae/rules/git-commit-message.md` 为准。
-
-```text
-<type>(<scope>): <imperative English summary>
-
-<English body explaining the purpose>
-```
-
-- type：`feat` / `fix` / `refactor` / `chore` / `docs` / `test` / `style` / `perf`
-- scope：优先使用 `auth` / `sync` / `popup` / `tabs` / `storage` / `supabase` / `build` / `docs`
-- subject 使用英文祈使句，不超过 50 个字符。
-- 每个 commit 必须包含简短英文 body，说明改动目的。
-- 每个 commit 只做一件事，按功能和文件职责原子拆分。
-- 文档、构建配置、测试、UI、认证和同步等无关改动不得混入同一 commit。
-
-示例：
-
-```text
-feat(sync): persist user settings to Supabase
-
-Upsert grouping preferences after local changes and restore them
-when an authenticated session is resumed.
-```
-
-### GitHub 内容语言
-
-所有由 coding agent 写入 GitHub 的内容必须使用英文，包括但不限于：
-
-- Issue、Pull Request 的标题和描述
-- PR comments、review comments 和 review replies
-- Commit message、merge message 和 tag message
-- GitHub Release 标题、说明和自动生成说明之外的补充内容
-- GitHub Actions workflow、job、step 和 artifact 的显示名称
-
-本地文档、代码注释和面向扩展用户的界面文案仍按各自既有语言约定执行。向用户汇报可以使用简体中文。
+完整规则见 `../bayjf/docs/GIT-CONVENTION.md` §2（远程兜底 [GitHub](https://github.com/bayernjf/bayjf/blob/dev/docs/GIT-CONVENTION.md)）；本仓 scope 建议：`auth` / `sync` / `popup` / `tabs` / `storage` / `supabase` / `build` / `docs`。
 
 ## Git 工作流
 
-涉及提交、push、PR、合并、Actions 等待、发布或分支同步时，必须先阅读并严格执行 `PULL_REQUEST_WORKFLOW.md`。该文件是完整交付流程的最高优先级项目内说明；本节只定义通用 Git 约定。
-
-### 分支职责
-
-| 分支 | 用途 |
-|---|---|
-| `main` | 稳定版本，必须通过 PR 和人工 review 合并 |
-| `dev` | 日常开发集成分支 |
-| `feature/<描述>` | 新功能开发 |
-| `fix/<描述>` | Bug 修复 |
-| `chore/<描述>` | 构建、配置或维护工作 |
-
-- 不直接在 `main` 或 `dev` 上开发或提交。
-- push 前先执行 `git pull --rebase` 或等效的 fetch/rebase 检查。
-- rebase、merge 或 pull 出现冲突时，不自动解决；列出冲突文件并等待用户确认。
-- 不擅自提交、push、创建 PR 或合并，只有用户明确要求对应操作时才执行。
-
-### 用户交付指令
-
-#### “提交代码”
-
-仅提交并 push 当前分支，不创建 PR 或合并：
-
-1. 检查当前分支、工作区和完整 diff。
-2. 执行项目验证，失败则停止并报告。
-3. 按原子规则拆分多个 commit。
-4. push 前同步远端，发现冲突则停止。
-5. push 当前分支并报告 commit 和分支。
-
-#### “提交代码并合并到 dev”
-
-1. 执行完整验证，失败则停止。
-2. 原子提交并 push 当前功能分支。
-3. 获取最新 `origin/dev` 并进行冲突预检。
-4. 有冲突时停止，不自动解决。
-5. 无冲突时创建目标为 `dev` 的 PR。
-6. 该完整指令本身视为合并授权：将功能分支合并到 `dev` 并 push，最后切回原分支。
-
-#### “创建 PR”
-
-1. 验证、原子提交并 push 当前分支。
-2. 创建目标分支符合用户要求的 PR；未指定时默认目标为 `dev`。
-3. 创建后停止，不进行本地或远端合并。
-
-### PR 描述模板
-
-```markdown
-## Summary
-- ...
-
-## Scope
-- [ ] Popup UI
-- [ ] Tab grouping
-- [ ] Authentication and sessions
-- [ ] Supabase sync / database
-- [ ] Build configuration
-- [ ] Documentation
-
-## Validation
-- [ ] `npm run typecheck`
-- [ ] `npm test`
-- [ ] `git diff --check`
-- [ ] Manual browser testing
-```
+Git 分支、提交、PR 与合并规则统一遵循 `../bayjf/docs/GIT-CONVENTION.md`（远程兜底 [GitHub](https://github.com/bayernjf/bayjf/blob/dev/docs/GIT-CONVENTION.md)）；交付与发布流程见该文档 §9。本仓特有的 Preview Release 与正式版发布细节见下方 CI/CD。
 
 ## CI/CD
 
